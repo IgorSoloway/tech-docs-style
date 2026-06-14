@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НАЗВАНИЕ: краткое описание</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #0f1117;
+    --ink-2:      #3a3f4b;
+    --ink-3:      #6b7280;
+    --line:       #e4e7ed;
+    --line-2:     #f0f2f6;
+    --surface:    #ffffff;
+    --surface-2:  #f7f8fb;
+    --nav-bg:     #0f1117;
+    --nav-text:   #9ca3af;
+    --nav-active: #ffffff;
+    --nav-accent: #3b82f6;
+    --nav-w:      240px;
+
+    --blue:       #2563eb;
+    --blue-bg:    #eff6ff;
+    --blue-brd:   #bfdbfe;
+    --green:      #16a34a;
+    --green-bg:   #f0fdf4;
+    --green-brd:  #bbf7d0;
+    --amber:      #b45309;
+    --amber-bg:   #fffbeb;
+    --amber-brd:  #fde68a;
+    --red:        #dc2626;
+    --red-bg:     #fef2f2;
+    --red-brd:    #fecaca;
+
+    --code-bg:    #0f1117;
+    --code-text:  #e2e8f0;
+    --code-comment: #6b7280;
+    --code-key:   #7dd3fc;
+    --code-str:   #86efac;
+    --code-num:   #fbbf24;
+    --code-cmd:   #c084fc;
+
+    --r:          6px;
+    --r-lg:       10px;
+    --mono:       'JetBrains Mono', monospace;
+    --sans:       'Manrope', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 15px; scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--surface-2);
+    display: flex;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* ─── Навигация ─────────────────────────────── */
+  nav {
+    width: var(--nav-w);
+    background: var(--nav-bg);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    padding: 28px 0;
+    overflow-y: auto;
+    z-index: 10;
+  }
+  .nav-brand {
+    padding: 0 24px 22px;
+    border-bottom: 1px solid #1f2330;
+    margin-bottom: 14px;
+  }
+  .nav-brand .brand-title {
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--nav-active);
+    letter-spacing: -0.02em;
+  }
+  .nav-brand .brand-sub {
+    font-size: 0.78rem;
+    color: var(--nav-text);
+    margin-top: 4px;
+  }
+  nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 24px;
+    color: var(--nav-text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 500;
+    border-left: 2px solid transparent;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  nav a .n {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #4b5563;
+  }
+  nav a:hover { color: var(--nav-active); }
+  nav a.active {
+    color: var(--nav-active);
+    border-left-color: var(--nav-accent);
+    background: rgba(59,130,246,.08);
+  }
+  nav a.active .n { color: var(--nav-accent); }
+
+  /* ─── Контент ───────────────────────────────── */
+  main {
+    margin-left: var(--nav-w);
+    flex: 1;
+    max-width: 860px;
+    padding: 56px 64px 120px;
+  }
+  header.page-head { margin-bottom: 48px; }
+  header.page-head h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  header.page-head .lede {
+    margin-top: 12px;
+    font-size: 1.05rem;
+    color: var(--ink-3);
+    max-width: 620px;
+  }
+  .doc-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    min-width: 28px;
+  }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .meta-pills { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .pill {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: var(--surface);
+    color: var(--ink-2);
+  }
+
+  section { margin-bottom: 64px; scroll-margin-top: 32px; }
+  section h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--nav-accent);
+  }
+  section h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 28px 0 10px;
+  }
+  section p { margin-bottom: 14px; color: var(--ink-2); }
+  section p strong { color: var(--ink); }
+  code.inline {
+    font-family: var(--mono);
+    font-size: 0.84em;
+    background: var(--line-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  ul.list { margin: 0 0 14px 20px; color: var(--ink-2); }
+  ul.list li { margin-bottom: 6px; }
+
+  /* ─── Блоки кода ────────────────────────────── */
+  .code-block {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    margin: 16px 0 22px;
+    border: 1px solid #1f2330;
+  }
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #181c27;
+    padding: 8px 16px;
+    border-bottom: 1px solid #232838;
+  }
+  .code-head .fname {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: #cbd5e1;
+  }
+  .code-head .lang {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--code-comment);
+  }
+  .code-block pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.75;
+    padding: 16px 18px;
+    overflow-x: auto;
+  }
+  .tok-c   { color: var(--code-comment); }   /* комментарий */
+  .tok-k   { color: var(--code-key); }       /* ключевое слово / ключ */
+  .tok-s   { color: var(--code-str); }       /* строка */
+  .tok-n   { color: var(--code-num); }       /* число */
+  .tok-cmd { color: var(--code-cmd); }       /* команда / флаг */
+
+  /* ─── Файловое дерево ───────────────────────── */
+  /* ВАЖНО: контент только внутри <pre>, иначе схлопнется в одну строку */
+  .file-tree {
+    background: var(--code-bg);
+    border-radius: var(--r-lg);
+    border: 1px solid #1f2330;
+    padding: 16px 18px;
+    margin: 16px 0 22px;
+  }
+  .file-tree pre {
+    padding: 0;
+    background: transparent;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.85;
+    color: var(--code-text);
+    overflow-x: auto;
+  }
+  .file-tree .dir { color: var(--code-key); font-weight: 600; }
+  .file-tree .cmt { color: var(--code-comment); }
+
+  /* ─── Callout-блоки ─────────────────────────── */
+  .callout {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--r);
+    border: 1px solid;
+    margin: 16px 0 22px;
+    font-size: 0.92rem;
+  }
+  .callout .ico {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .callout p { margin: 0; color: inherit; }
+  .callout code.inline { background: rgba(255,255,255,.6); }
+  .callout.info   { background: var(--blue-bg);  border-color: var(--blue-brd);  color: #1e3a8a; }
+  .callout.info   .ico { color: var(--blue); }
+  .callout.tip    { background: var(--green-bg); border-color: var(--green-brd); color: #14532d; }
+  .callout.tip    .ico { color: var(--green); }
+  .callout.warn   { background: var(--amber-bg); border-color: var(--amber-brd); color: #78350f; }
+  .callout.warn   .ico { color: var(--amber); }
+  .callout.danger { background: var(--red-bg);   border-color: var(--red-brd);   color: #7f1d1d; }
+  .callout.danger .ico { color: var(--red); }
+
+  /* ─── Нумерованные шаги ─────────────────────── */
+  .steps { margin: 20px 0 26px; position: relative; }
+  .step {
+    display: flex;
+    gap: 18px;
+    padding-bottom: 26px;
+    position: relative;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 34px;
+    bottom: 0;
+    width: 2px;
+    background: var(--line);
+  }
+  .step:last-child::before { display: none; }
+  .step-n {
+    width: 32px; height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--nav-bg);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  .step-body { flex: 1; padding-top: 4px; }
+  .step-body h4 { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; }
+  .step-body p { font-size: 0.92rem; margin-bottom: 10px; }
+  .step-body .code-block { margin: 10px 0 0; }
+
+  /* ─── Сетка флагов / опций ──────────────────── */
+  .flag-grid {
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    margin: 16px 0 22px;
+    background: var(--surface);
+  }
+  .flag-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .flag-row:last-child { border-bottom: none; }
+  .flag-code {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    color: var(--ink);
+    border-right: 1px solid var(--line-2);
+  }
+  .flag-desc { padding: 12px 16px; font-size: 0.9rem; color: var(--ink-2); }
+
+  /* ─── Таблицы ───────────────────────────────── */
+  table.ref-table, table.err-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    font-size: 0.9rem;
+  }
+  .ref-table th, .err-table th {
+    text-align: left;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    background: var(--surface-2);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ref-table td, .err-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line-2);
+    color: var(--ink-2);
+    vertical-align: top;
+  }
+  .ref-table tr:last-child td, .err-table tr:last-child td { border-bottom: none; }
+  .err-table .err-code {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--red);
+    background: var(--red-bg);
+    border: 1px solid var(--red-brd);
+    border-radius: 4px;
+    padding: 1px 7px;
+    white-space: nowrap;
+  }
+  td code.inline { font-size: 0.78rem; }
+
+  /* ─── Адаптив ───────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    main { margin-left: 0; padding: 36px 22px 80px; }
+    .flag-row { grid-template-columns: 1fr; }
+    .flag-code { border-right: none; border-bottom: 1px solid var(--line-2); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="brand-title">project-name</div>
+    <div class="brand-sub">Подзаголовок / тип документа</div>
+  </div>
+  <a href="#overview" class="active"><span class="n">01</span> Обзор</a>
+  <a href="#install"><span class="n">02</span> Установка</a>
+  <a href="#quickstart"><span class="n">03</span> Быстрый старт</a>
+  <a href="#errors"><span class="n">04</span> Ошибки</a>
+  <!-- добавляй разделы по необходимости -->
+</nav>
+
+<main>
+  <header class="page-head">
+    <div class="doc-eyebrow">Раздел / тип документа</div>
+    <h1>Заголовок документации</h1>
+    <p class="lede">Одно-два предложения: что это и зачем читателю. Без воды.</p>
+    <div class="meta-pills">
+      <span class="pill">node ≥ 18</span>
+      <span class="pill">docker</span>
+      <span class="pill">обновлено: 2026</span>
+    </div>
+  </header>
+
+  <section id="overview">
+    <div class="section-header"><span class="section-num">01</span><h2>Обзор</h2></div>
+    <p>Обычный абзац. Инлайн-код выглядит так: <code class="inline">npm install</code>. <strong>Жирный</strong> — для ключевых терминов.</p>
+
+    <div class="callout info">
+      <span class="ico">[i]</span>
+      <p>Info — нейтральное примечание, контекст, ссылка на смежную тему.</p>
+    </div>
+    <div class="callout tip">
+      <span class="ico">[+]</span>
+      <p>Tip — полезный приём, ускоряющий работу.</p>
+    </div>
+    <div class="callout warn">
+      <span class="ico">[!]</span>
+      <p>Warn — предупреждение: можно потерять данные/время.</p>
+    </div>
+    <div class="callout danger">
+      <span class="ico">[x]</span>
+      <p>Danger — критично: безопасность, необратимые действия, прод.</p>
+    </div>
+
+    <h3>Структура проекта</h3>
+    <div class="file-tree"><pre><span class="dir">my-bot/</span>
+├── <span class="dir">src/</span>
+│   ├── bot.js          <span class="cmt"># точка входа</span>
+│   └── claude.js       <span class="cmt"># работа с API</span>
+├── .env.example
+├── Dockerfile
+└── docker-compose.yml</pre></div>
+  </section>
+
+  <section id="install">
+    <div class="section-header"><span class="section-num">02</span><h2>Установка</h2></div>
+    <div class="code-block">
+      <div class="code-head"><span class="fname">terminal</span><span class="lang">bash</span></div>
+      <pre><span class="tok-c"># комментарий</span>
+<span class="tok-cmd">npm</span> install dotenv
+<span class="tok-cmd">docker</span> compose up <span class="tok-cmd">-d</span></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-head"><span class="fname">src/config.js</span><span class="lang">javascript</span></div>
+      <pre><span class="tok-k">const</span> port = <span class="tok-n">3000</span>;
+<span class="tok-k">const</span> name = <span class="tok-s">'my-bot'</span>; <span class="tok-c">// строка — зелёным</span></pre>
+    </div>
+
+    <h3>Флаги команды</h3>
+    <div class="flag-grid">
+      <div class="flag-row">
+        <div class="flag-code">-d, --detach</div>
+        <div class="flag-desc">Запуск в фоне, терминал свободен.</div>
+      </div>
+      <div class="flag-row">
+        <div class="flag-code">--build</div>
+        <div class="flag-desc">Пересобрать образ перед запуском.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="section-header"><span class="section-num">03</span><h2>Быстрый старт</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <h4>Клонируй репозиторий</h4>
+          <p>Короткое пояснение шага.</p>
+          <div class="code-block">
+            <div class="code-head"><span class="fname">terminal</span><span class="lang">bash</span></div>
+            <pre><span class="tok-cmd">git</span> clone https://github.com/user/repo.git</pre>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <h4>Настрой окружение</h4>
+          <p>Скопируй <code class="inline">.env.example</code> в <code class="inline">.env</code> и заполни токены.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="errors">
+    <div class="section-header"><span class="section-num">04</span><h2>Ошибки</h2></div>
+    <table class="err-table">
+      <thead><tr><th>Ошибка</th><th>Причина</th><th>Решение</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="err-code">EADDRINUSE</span></td>
+          <td>Порт уже занят другим процессом.</td>
+          <td>Найди процесс: <code class="inline">lsof -i :3000</code> и останови его.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="ref-table">
+      <thead><tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">BOT_TOKEN</code></td><td>string</td><td>Токен от @BotFather.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+  // Подсветка активного раздела в навигации при скролле
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const byId = {};
+  links.forEach(a => byId[a.getAttribute('href').slice(1)] = a);
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = byId[e.target.id];
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
